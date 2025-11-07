@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+	<Appenders>
+		
+     <Log4j2Appender name="s3log4jAppender">
+<!--       <PatternLayout pattern="%d{HH:mm:ss,SSS} [%t] %-5p %c{36} - %m%n"/> -->
+     <PatternLayout>
+			<Pattern>%d [%t] [%p] %c | tenant:%X{tenantName} | uuid: %X{request_uuid} | %replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{password=[^,]*}{password=******}}{wsPassword=[^,]*}{wsPassword=******}}{bindPass=[^,]*}{bindPass=******}}{unicodePwd=[^,]*}{unicodePwd=******}}{wsPwd=[^,]*}{wsPwd=******}}{generatedPassword=[^,]*}{generatedPassword=******}}{loginPassword=[^,]*}{loginPassword=******}%n"</Pattern>
+			</PatternLayout>
+      <!-- Number of messages (lines of log) to buffer before publishing out -->
+      <stagingBufferSize>50</stagingBufferSize>
+      <!-- Uncomment below to override stagingBufferSize (in secs) and to attempt a publish every 15 minutes -->
+        <stagingBufferAge>60</stagingBufferAge>
+        <s3Compression>true</s3Compression>
+        <s3KeyGzSuffixEnabled>true</s3KeyGzSuffixEnabled>
+        <s3Bucket>s3logs-alert</s3Bucket>
+      <!-- Optional config to define the path (key prefix) to use to create custom folder structure under bucket -->
+      <!-- If not specified, defaults to writing file(s) directly under bucket -->
+        <s3Path>logs/job</s3Path>
+        <s3Region>us-east-1</s3Region>
+		
+    </Log4j2Appender>
+    <TenantBasedShiftAppender name="tenantBasedShiftAppender">
+<!--       <PatternLayout pattern="%d{HH:mm:ss,SSS} [%t] %-5p %c{36} - %m%n"/> -->
+     <PatternLayout>
+			<Pattern>%d [%t] [%p] %c | tenant:%X{tenantName} | uuid: %X{request_uuid} | %replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{password=[^,]*}{password=******}}{wsPassword=[^,]*}{wsPassword=******}}{bindPass=[^,]*}{bindPass=******}}{unicodePwd=[^,]*}{unicodePwd=******}}{wsPwd=[^,]*}{wsPwd=******}}{generatedPassword=[^,]*}{generatedPassword=******}}{loginPassword=[^,]*}{loginPassword=******}%n"</Pattern>
+			</PatternLayout>
+      <!-- Number of messages (lines of log) to buffer before publishing out -->
+      <stagingBufferSize>50</stagingBufferSize>
+      <!-- Uncomment below to override stagingBufferSize (in secs) and to attempt a publish every 15 minutes -->
+        <stagingBufferAge>60</stagingBufferAge>
+        <s3Compression>true</s3Compression>
+        <s3KeyGzSuffixEnabled>true</s3KeyGzSuffixEnabled>
+        <s3Bucket>s3logs-alert</s3Bucket>
+      <!-- Optional config to define the path (key prefix) to use to create custom folder structure under bucket -->
+      <!-- If not specified, defaults to writing file(s) directly under bucket -->
+        <s3Path>logs/job</s3Path>
+        <s3Region>us-east-1</s3Region>
+		
+    </TenantBasedShiftAppender>
+
+	</Appenders >
+	
+
+	<Loggers>
+        <Logger name="com.alnt" level="DEBUG" additivity="false">
+			<AppenderRef ref="${sys:s3AppenderName:-s3log4jAppender}" level="DEBUG" />
+		</Logger>
+	</Loggers>
+	
+</Configuration>
